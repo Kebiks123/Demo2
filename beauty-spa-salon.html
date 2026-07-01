@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aura Skin Studio — Quiet Skin Rituals in Kazimierz, Kraków</title>
+<meta name="description" content="Aura Skin Studio is a six-clients-a-day skin and nail studio in Kraków's Kazimierz district. Facials, lifting rituals, manicure and massage by appointment only.">
+<meta name="theme-color" content="#FAF6F0">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%23B6764F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Mulish:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory:#FAF6F0;
+    --paper:#FFFFFF;
+    --beige:#F0E4D3;
+    --beige-line:#E1CFB4;
+    --copper:#BD7A52;
+    --copper-deep:#93542F;
+    --rose:#E3BBA7;
+    --ink:#2B2420;
+    --ink-soft:#6B5F54;
+    --font-display:'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    --font-body:'Mulish', 'Segoe UI', Tahoma, sans-serif;
+    --container:1180px;
+  }
+  *,*::before,*::after{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    background:var(--ivory);
+    color:var(--ink);
+    font-family:var(--font-body);
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{ display:block; max-width:100%; }
+  a{ color:inherit; }
+  ul{ margin:0; padding:0; list-style:none; }
+  h1,h2,h3{ font-family:var(--font-display); font-weight:600; margin:0 0 .6em; color:var(--ink); }
+  p{ margin:0 0 1em; }
+  .container{ width:100%; max-width:var(--container); margin:0 auto; padding:0 1.5rem; }
+  section{ scroll-margin-top:84px; }
+
+  .skip-link{
+    position:absolute; left:-999px; top:auto;
+    background:var(--copper-deep); color:#fff; padding:.75em 1.25em;
+    border-radius:0 0 6px 0; z-index:200; font-size:.9rem;
+  }
+  .skip-link:focus{ left:0; top:0; }
+
+  /* Buttons */
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:.5em;
+    font-family:var(--font-body); font-weight:600; font-size:.95rem; letter-spacing:.02em;
+    padding:.95em 1.9em; border-radius:2px; border:1px solid transparent;
+    cursor:pointer; text-decoration:none; transition:transform .25s ease, box-shadow .25s ease, background-color .25s ease, color .25s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .btn-primary{ background:var(--copper-deep); color:#fff; }
+  .btn-primary:hover, .btn-primary:focus-visible{ background:var(--copper); transform:translateY(-2px); box-shadow:0 10px 22px -10px rgba(147,84,47,.55); }
+  .btn-outline{ background:transparent; color:var(--ink); border-color:var(--ink); }
+  .btn-outline:hover, .btn-outline:focus-visible{ background:var(--ink); color:var(--ivory); transform:translateY(-2px); }
+  .btn:active{ transform:translateY(0); }
+  .btn:focus-visible{ outline:2px solid var(--copper-deep); outline-offset:3px; }
+
+  .eyebrow{
+    display:inline-block; font-family:var(--font-body); font-weight:700; font-size:.72rem;
+    letter-spacing:.22em; text-transform:uppercase; color:var(--copper-deep); margin-bottom:.9em;
+  }
+  .section-head{ max-width:640px; margin:0 0 2.75rem; }
+  .section-head.center{ margin-left:auto; margin-right:auto; text-align:center; }
+  .section-head h2{ font-size:clamp(1.9rem, 1.5rem + 1.6vw, 2.8rem); }
+  .section-head p{ color:var(--ink-soft); font-size:1.05rem; }
+
+  /* Reveal animation */
+  .reveal{ transition:opacity .7s ease, transform .7s ease; }
+  .reveal.is-pre{ opacity:0; transform:translateY(26px); }
+
+  /* Header */
+  .site-header{
+    position:sticky; top:0; z-index:100;
+    background:rgba(250,246,240,.85);
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid transparent;
+    transition:border-color .3s ease, box-shadow .3s ease;
+  }
+  .site-header.is-scrolled{ border-color:var(--beige-line); box-shadow:0 6px 24px -18px rgba(43,36,32,.4); }
+  .nav-wrap{ display:flex; align-items:center; justify-content:space-between; padding:1.1rem 0; }
+  .logo{ font-family:var(--font-display); font-size:1.6rem; font-weight:600; letter-spacing:.14em; text-decoration:none; color:var(--ink); }
+  .logo span{ color:var(--copper-deep); }
+  .nav-links{ display:none; align-items:center; gap:2.1rem; }
+  .nav-links a{ text-decoration:none; font-size:.92rem; font-weight:500; color:var(--ink); position:relative; padding:.2rem 0; }
+  .nav-links a::after{ content:''; position:absolute; left:0; right:100%; bottom:-2px; height:1px; background:var(--copper-deep); transition:right .3s ease; }
+  .nav-links a:hover::after, .nav-links a:focus-visible::after{ right:0; }
+  .nav-cta{ display:none; }
+  .nav-toggle{
+    display:flex; flex-direction:column; justify-content:center; gap:5px;
+    width:42px; height:42px; border:1px solid var(--beige-line); border-radius:50%;
+    background:var(--paper); cursor:pointer; padding:0;
+  }
+  .nav-toggle span{ display:block; width:16px; height:1px; background:var(--ink); margin:0 auto; transition:transform .3s ease, opacity .3s ease; }
+  .nav-toggle[aria-expanded="true"] span:nth-child(1){ transform:translateY(6px) rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] span:nth-child(2){ opacity:0; }
+  .nav-toggle[aria-expanded="true"] span:nth-child(3){ transform:translateY(-6px) rotate(-45deg); }
+
+  .mobile-menu{
+    max-height:0; overflow:hidden; background:var(--paper);
+    border-bottom:1px solid transparent; transition:max-height .35s ease, border-color .35s ease;
+  }
+  .mobile-menu.is-open{ max-height:420px; border-color:var(--beige-line); }
+  .mobile-menu ul{ padding:1rem 1.5rem 1.6rem; display:flex; flex-direction:column; gap:1.1rem; }
+  .mobile-menu a{ text-decoration:none; font-size:1.05rem; color:var(--ink); }
+  .mobile-menu .btn{ width:100%; margin-top:.4rem; }
+  body.no-scroll{ overflow:hidden; }
+
+  /* Hero */
+  .hero{ padding:3.2rem 0 4rem; }
+  .hero-grid{ display:grid; gap:2.8rem; align-items:center; }
+  .hero-badge{
+    display:inline-flex; align-items:center; gap:.6em; font-size:.8rem; letter-spacing:.08em;
+    color:var(--ink-soft); margin-bottom:1.4rem; text-transform:uppercase;
+  }
+  .hero-badge::before{ content:''; width:7px; height:7px; border-radius:50%; background:var(--copper-deep); }
+  .hero h1{ font-size:clamp(2.4rem, 1.9rem + 2.4vw, 3.9rem); line-height:1.08; }
+  .hero h1 em{ font-style:italic; color:var(--copper-deep); }
+  .hero-sub{ font-size:1.12rem; color:var(--ink-soft); max-width:46ch; }
+  .hero-actions{ display:flex; flex-wrap:wrap; gap:1rem; margin-top:1.8rem; }
+  .hero-meta{ display:flex; gap:1.8rem; margin-top:2.6rem; flex-wrap:wrap; }
+  .hero-meta div{ font-size:.84rem; color:var(--ink-soft); }
+  .hero-meta strong{ display:block; font-family:var(--font-display); font-size:1.5rem; color:var(--ink); font-weight:600; }
+
+  .hero-visual{ position:relative; width:100%; max-width:380px; aspect-ratio:1; margin:0 auto; }
+  .blob{ position:absolute; border-radius:50%; filter:blur(2px); opacity:.55; }
+  .blob-1{ width:72%; height:72%; top:0; left:8%; background:radial-gradient(circle at 30% 30%, var(--beige), transparent 70%); }
+  .blob-2{ width:55%; height:55%; bottom:0; right:0; background:radial-gradient(circle at 60% 60%, var(--rose), transparent 70%); }
+  .blob-3{ width:40%; height:40%; top:18%; right:10%; background:radial-gradient(circle, var(--copper), transparent 75%); opacity:.3; }
+  .hero-ring{
+    position:absolute; inset:14%; border:1px solid var(--beige-line); border-radius:50%;
+    display:flex; align-items:center; justify-content:center; background:var(--paper);
+  }
+  .hero-ring svg{ width:42%; height:42%; color:var(--copper-deep); }
+  @media (prefers-reduced-motion: no-preference){
+    .hero-ring{ animation:spin-slow 50s linear infinite; }
+    .hero-ring svg{ animation:spin-slow-rev 50s linear infinite; }
+  }
+  @keyframes spin-slow{ to{ transform:rotate(360deg); } }
+  @keyframes spin-slow-rev{ to{ transform:rotate(-360deg); } }
+
+  /* Treatments */
+  .treatments{ padding:5rem 0; background:var(--beige); }
+  .treatment-grid{ display:grid; grid-template-columns:1fr; gap:1.4rem; }
+  .t-card{
+    background:var(--paper); padding:1.9rem 1.7rem; border-radius:4px;
+    border:1px solid var(--beige-line); transition:transform .35s ease, box-shadow .35s ease;
+  }
+  .t-card:hover{ transform:translateY(-6px); box-shadow:0 22px 38px -24px rgba(43,36,32,.4); }
+  .t-top{ display:flex; justify-content:space-between; align-items:baseline; gap:1rem; margin-bottom:.5rem; }
+  .t-top h3{ font-size:1.3rem; margin:0; }
+  .t-price{ font-family:var(--font-display); font-size:1.3rem; color:var(--copper-deep); white-space:nowrap; font-weight:600; }
+  .t-duration{ font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-soft); display:block; margin-bottom:.7rem; }
+  .t-card p{ color:var(--ink-soft); font-size:.95rem; margin:0; }
+
+  /* About */
+  .about{ padding:5.5rem 0; }
+  .about-grid{ display:grid; gap:3rem; }
+  .avatar-card{
+    background:var(--paper); border:1px solid var(--beige-line); border-radius:4px;
+    padding:2rem; text-align:center; max-width:340px; margin:0 auto;
+  }
+  .avatar-ring{
+    width:104px; height:104px; border-radius:50%; margin:0 auto 1.1rem;
+    background:linear-gradient(135deg, var(--rose), var(--beige));
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--font-display); font-size:2rem; color:var(--copper-deep); font-weight:600;
+  }
+  .avatar-card h3{ font-size:1.25rem; margin-bottom:.2rem; }
+  .avatar-card .role{ font-size:.82rem; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.08em; }
+  .about-copy h2{ font-size:clamp(1.9rem, 1.5rem + 1.6vw, 2.6rem); }
+  .about-copy p{ color:var(--ink-soft); font-size:1.04rem; }
+  .pillars{ display:grid; gap:1.4rem; margin-top:2.2rem; grid-template-columns:1fr; }
+  .pillar{ display:flex; gap:1rem; }
+  .pillar-icon{
+    flex:none; width:46px; height:46px; border-radius:50%; background:var(--beige);
+    display:flex; align-items:center; justify-content:center; color:var(--copper-deep);
+  }
+  .pillar-icon svg{ width:22px; height:22px; }
+  .pillar h4{ font-family:var(--font-body); font-size:1rem; font-weight:700; margin:0 0 .25rem; }
+  .pillar p{ font-size:.92rem; color:var(--ink-soft); margin:0; }
+
+  /* Reviews */
+  .reviews{ padding:5.5rem 0; background:var(--beige); }
+  .review-grid{ display:grid; grid-template-columns:1fr; gap:1.4rem; }
+  .r-card{ background:var(--paper); border-radius:4px; padding:2rem 1.8rem; border:1px solid var(--beige-line); display:flex; flex-direction:column; }
+  .stars{ display:flex; gap:.2rem; color:var(--copper-deep); margin-bottom:1rem; }
+  .stars svg{ width:16px; height:16px; }
+  .r-card p{ color:var(--ink); font-size:.98rem; flex:1; }
+  .r-name{ font-weight:700; font-size:.9rem; margin-top:1rem; }
+  .r-meta{ font-size:.8rem; color:var(--ink-soft); }
+
+  /* CTA banner */
+  .cta-banner{
+    background:linear-gradient(120deg, var(--copper-deep), var(--copper));
+    color:#fff; padding:3.4rem 0; text-align:center;
+  }
+  .cta-banner h2{ color:#fff; font-size:clamp(1.7rem, 1.4rem + 1.4vw, 2.4rem); margin-bottom:.5rem; }
+  .cta-banner p{ color:rgba(255,255,255,.85); margin-bottom:1.6rem; }
+  .cta-banner .btn-outline{ border-color:#fff; color:#fff; }
+  .cta-banner .btn-outline:hover{ background:#fff; color:var(--copper-deep); }
+
+  /* Footer */
+  footer{ background:#231D19; color:#E7DDD2; padding:4.5rem 0 1.8rem; }
+  .footer-grid{ display:grid; gap:2.6rem; grid-template-columns:1fr; margin-bottom:2.8rem; }
+  footer .logo{ color:#fff; }
+  .footer-about p{ color:#B7A99A; max-width:34ch; margin-top:1rem; font-size:.92rem; }
+  .social-row{ display:flex; gap:.7rem; margin-top:1.3rem; }
+  .social-row a{
+    width:38px; height:38px; border-radius:50%; border:1px solid #4A3F37; display:flex; align-items:center; justify-content:center;
+    text-decoration:none; color:#E7DDD2; font-size:.72rem; font-weight:700; letter-spacing:.02em; transition:background .25s ease, border-color .25s ease;
+  }
+  .social-row a:hover{ background:var(--copper-deep); border-color:var(--copper-deep); }
+  footer h4{ font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; color:#fff; margin-bottom:1.2rem; }
+  .footer-links li{ margin-bottom:.7rem; }
+  .footer-links a{ text-decoration:none; color:#B7A99A; font-size:.94rem; transition:color .2s ease; }
+  .footer-links a:hover{ color:#fff; }
+  .footer-contact li{ margin-bottom:.8rem; font-size:.94rem; color:#B7A99A; }
+  .footer-contact a{ text-decoration:none; color:#B7A99A; }
+  .footer-contact a:hover{ color:#fff; }
+  .hours-table{ width:100%; border-collapse:collapse; font-size:.92rem; }
+  .hours-table td{ padding:.4rem 0; color:#B7A99A; border-bottom:1px solid #382F29; }
+  .hours-table td:last-child{ text-align:right; color:#E7DDD2; }
+  .footer-bottom{
+    border-top:1px solid #382F29; padding-top:1.6rem; display:flex; flex-direction:column; gap:.6rem;
+    font-size:.82rem; color:#8A7C6E; text-align:center;
+  }
+
+  @media (min-width:640px){
+    .treatment-grid{ grid-template-columns:repeat(2,1fr); }
+    .review-grid{ grid-template-columns:repeat(2,1fr); }
+    .footer-grid{ grid-template-columns:repeat(2,1fr); }
+  }
+  @media (min-width:780px){
+    .nav-links{ display:flex; }
+    .nav-cta{ display:inline-flex; }
+    .nav-toggle{ display:none; }
+    .mobile-menu{ display:none; }
+  }
+  @media (min-width:900px){
+    .hero-grid{ grid-template-columns:1.1fr .9fr; }
+    .about-grid{ grid-template-columns:.8fr 1.2fr; align-items:start; }
+    .pillars{ grid-template-columns:1fr; }
+  }
+  @media (min-width:1024px){
+    .treatment-grid{ grid-template-columns:repeat(3,1fr); }
+    .review-grid{ grid-template-columns:repeat(3,1fr); }
+    .footer-grid{ grid-template-columns:2fr 1fr 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="icon-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 L14.9 8.6 L22 9.3 L16.5 14 L18.1 21 L12 17.3 L5.9 21 L7.5 14 L2 9.3 L9.1 8.6 Z"/></symbol>
+  <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="icon-drop" viewBox="0 0 24 24"><path d="M12 2.5C12 2.5 5.5 11 5.5 15.5a6.5 6.5 0 0 0 13 0C18.5 11 12 2.5 12 2.5Z" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linejoin="round"/></symbol>
+  <symbol id="icon-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M5 20c1.2-4 4-6 7-6s5.8 2 7 6" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a href="#main" class="logo">AUR<span>A</span></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#treatments">Treatments</a>
+      <a href="#about">About</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Visit Us</a>
+    </nav>
+    <a href="#contact" class="btn btn-primary nav-cta">Book Now</a>
+    <button class="nav-toggle" aria-controls="mobile-menu" aria-expanded="false" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <ul>
+      <li><a href="#treatments">Treatments</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#contact">Visit Us</a></li>
+      <li><a href="#contact" class="btn btn-primary">Book Now</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-badge">Kazimierz, Kraków · Est. 2019</span>
+        <h1>Slow down. Let your <em>skin</em> catch up.</h1>
+        <p class="hero-sub">Aura is a quiet, light-filled studio where facials are paced like rituals, not transactions. Three estheticians, six appointments a day — total.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">Book Your Treatment</a>
+          <a href="#treatments" class="btn btn-outline">View Treatments &amp; Prices</a>
+        </div>
+        <div class="hero-meta">
+          <div><strong>6/day</strong>Client slots, studio-wide</div>
+          <div><strong>2019</strong>Open in Kazimierz</div>
+          <div><strong>4.9</strong>Average client rating</div>
+        </div>
+      </div>
+      <div class="hero-visual reveal" aria-hidden="true">
+        <span class="blob blob-1"></span>
+        <span class="blob blob-2"></span>
+        <span class="blob blob-3"></span>
+        <div class="hero-ring">
+          <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2">
+            <path d="M50 90 C50 62 50 38 50 12"/>
+            <path d="M50 28 C34 23 23 34 20 50 C37 50 47 41 50 28 Z"/>
+            <path d="M50 44 C66 39 77 50 80 66 C63 66 53 58 50 44 Z"/>
+            <path d="M50 60 C35 57 27 67 25 80 C40 81 49 71 50 60 Z"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="treatments" id="treatments">
+    <div class="container">
+      <div class="section-head center reveal is-pre">
+        <span class="eyebrow">Treatments &amp; Prices</span>
+        <h2>One-on-one, never rushed</h2>
+        <p>Every session is booked at its real length. A 60-minute facial takes 60 minutes — no overlapping clients, no clock-watching.</p>
+      </div>
+      <div class="treatment-grid">
+        <div class="t-card reveal is-pre">
+          <div class="t-top"><h3>Signature Glow Facial</h3><span class="t-price">250 zł</span></div>
+          <span class="t-duration">60 minutes</span>
+          <p>A custom three-step facial built around your skin's reading that day, finished with a cold jade sculpting pass.</p>
+        </div>
+        <div class="t-card reveal is-pre">
+          <div class="t-top"><h3>Deep Cleanse Hydra-Infusion</h3><span class="t-price">320 zł</span></div>
+          <span class="t-duration">75 minutes</span>
+          <p>Multi-step vacuum extraction and serum infusion for congested, dull or tired-looking skin.</p>
+        </div>
+        <div class="t-card reveal is-pre">
+          <div class="t-top"><h3>24k Gold Lifting Ritual</h3><span class="t-price">380 zł</span></div>
+          <span class="t-duration">90 minutes</span>
+          <p>Microcurrent lifting layered under a gold leaf mask. The one our regulars book before a big event.</p>
+        </div>
+        <div class="t-card reveal is-pre">
+          <div class="t-top"><h3>Express Refresh Facial</h3><span class="t-price">150 zł</span></div>
+          <span class="t-duration">30 minutes</span>
+          <p>Cleanse, enzyme polish and mask — built for lunch breaks and last-minute plans.</p>
+        </div>
+        <div class="t-card reveal is-pre">
+          <div class="t-top"><h3>Classic Manicure</h3><span class="t-price">120 zł</span></div>
+          <span class="t-duration">45 minutes</span>
+          <p>Shape, cuticle care and your choice of regular polish or strengthening treatment.</p>
+        </div>
+        <div class="t-card reveal is-pre">
+          <div class="t-top"><h3>Spa Pedicure with Paraffin</h3><span class="t-price">160 zł</span></div>
+          <span class="t-duration">60 minutes</span>
+          <p>Foot soak, callus care and a warm paraffin wrap to finish. Bring a book.</p>
+        </div>
+        <div class="t-card reveal is-pre">
+          <div class="t-top"><h3>Brow Lamination &amp; Tint</h3><span class="t-price">130 zł</span></div>
+          <span class="t-duration">45 minutes</span>
+          <p>Brows brushed into shape and held there for roughly six weeks.</p>
+        </div>
+        <div class="t-card reveal is-pre">
+          <div class="t-top"><h3>Body Scrub &amp; Cocoon Wrap</h3><span class="t-price">290 zł</span></div>
+          <span class="t-duration">80 minutes</span>
+          <p>A full-body salt polish followed by a warming wrap while you doze off.</p>
+        </div>
+        <div class="t-card reveal is-pre">
+          <div class="t-top"><h3>Back &amp; Shoulder Massage</h3><span class="t-price">220 zł</span></div>
+          <span class="t-duration">50 minutes</span>
+          <p>Pairs well with any facial — ask in studio about the bundle price.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="container about-grid">
+      <div class="avatar-card reveal is-pre">
+        <div class="avatar-ring">MW</div>
+        <h3>Marta Wiśniewska</h3>
+        <span class="role">Founder &amp; Lead Esthetician</span>
+      </div>
+      <div class="about-copy">
+        <span class="eyebrow">About Aura</span>
+        <h2>Eight years in Warsaw's busiest med-spas taught Marta exactly what she didn't want to build.</h2>
+        <p>In 2019 she opened Aura in a converted ground-floor flat on ul. Józefa, with one rule scrawled across the booking calendar: no more than six client slots a day, across the entire studio. Today she works alongside two estheticians, Magda and Ania, and the rule hasn't moved once.</p>
+        <p>No retail wall to walk past on your way out, no upsell script. Just three people who happen to be very good at this, working at a pace that suits skin rather than a schedule.</p>
+        <div class="pillars">
+          <div class="pillar reveal is-pre">
+            <span class="pillar-icon"><svg width="22" height="22"><use href="#icon-clock"/></svg></span>
+            <div><h4>Never rushed</h4><p>Three estheticians, six total slots a day. Your 60-minute facial takes 60 minutes, not 40.</p></div>
+          </div>
+          <div class="pillar reveal is-pre">
+            <span class="pillar-icon"><svg width="22" height="22"><use href="#icon-drop"/></svg></span>
+            <div><h4>Nothing hidden</h4><p>Every product line on our menu lists its full ingredient deck — ask and we'll show you the sheet.</p></div>
+          </div>
+          <div class="pillar reveal is-pre">
+            <span class="pillar-icon"><svg width="22" height="22"><use href="#icon-user"/></svg></span>
+            <div><h4>One specialist</h4><p>You're matched with one esthetician for the relationship, not whoever happens to be free.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reviews" id="reviews">
+    <div class="container">
+      <div class="section-head center reveal is-pre">
+        <span class="eyebrow">Client Reviews</span>
+        <h2>What Aura regulars say</h2>
+      </div>
+      <div class="review-grid">
+        <div class="r-card reveal is-pre">
+          <div class="stars" aria-label="5 out of 5 stars">
+            <svg><use href="#icon-star"/></svg><svg><use href="#icon-star"/></svg><svg><use href="#icon-star"/></svg><svg><use href="#icon-star"/></svg><svg><use href="#icon-star"/></svg>
+          </div>
+          <p>"I've tried every spa in the Old Town, and Aura's the only one where I don't feel like I'm on a conveyor belt. Magda spent the first ten minutes just reading my skin before she touched anything."</p>
+          <div class="r-name">Ola K.</div>
+          <div class="r-meta">Client since 2022</div>
+        </div>
+        <div class="r-card reveal is-pre">
+          <div class="stars" aria-label="5 out of 5 stars">
+            <svg><use href="#icon-star"/></svg><svg><use href="#icon-star"/></svg><svg><use href="#icon-star"/></svg><svg><use href="#icon-star"/></svg><svg><use href="#icon-star"/></svg>
+          </div>
+          <p>"Booked the Gold Lifting Ritual five days before my sister's wedding, then came back for the express facial just to keep the glow going. Worth every złoty."</p>
+          <div class="r-name">Kasia R.</div>
+          <div class="r-meta">Gold Lifting Ritual</div>
+        </div>
+        <div class="r-card reveal is-pre">
+          <div class="stars" aria-label="5 out of 5 stars">
+            <svg><use href="#icon-star"/></svg><svg><use href="#icon-star"/></svg><svg><use href="#icon-star"/></svg><svg><use href="#icon-star"/></svg><svg><use href="#icon-star"/></svg>
+          </div>
+          <p>"Small studio, no music blasting, no hard upsell at checkout — they told me my skin didn't need the expensive package and pointed me at the cheaper one instead. That's why I keep coming back."</p>
+          <div class="r-name">Tomasz N.</div>
+          <div class="r-meta">Client since 2023</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-banner">
+    <div class="container reveal is-pre">
+      <h2>Your skin will thank you in six weeks.</h2>
+      <p>By appointment only — book directly or call the studio.</p>
+      <a href="#contact" class="btn btn-outline">Reserve Your Spot</a>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a href="#main" class="logo">AUR<span style="color:var(--copper)">A</span></a>
+        <p>A six-clients-a-day skin and nail studio in Kraków's Kazimierz district. By appointment only.</p>
+        <div class="social-row">
+          <a href="#" aria-label="Aura on Instagram">IG</a>
+          <a href="#" aria-label="Aura on Facebook">FB</a>
+        </div>
+      </div>
+      <div>
+        <h4>Studio</h4>
+        <ul class="footer-links">
+          <li><a href="#treatments">Treatments</a></li>
+          <li><a href="#about">About Aura</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul class="footer-contact">
+          <li>ul. Józefa 14<br>31-056 Kraków</li>
+          <li><a href="tel:+48123456789">+48 12 345 67 89</a></li>
+          <li><a href="mailto:hello@auraskinstudio.pl">hello@auraskinstudio.pl</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Opening Hours</h4>
+        <table class="hours-table">
+          <tr><td>Mon – Fri</td><td>10:00 – 19:00</td></tr>
+          <tr><td>Saturday</td><td>10:00 – 15:00</td></tr>
+          <tr><td>Sunday</td><td>Closed</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© <span id="year"></span> Aura Skin Studio. All rights reserved.</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var header = document.querySelector('.site-header');
+  var onScroll = function(){
+    if (window.scrollY > 10) header.classList.add('is-scrolled');
+    else header.classList.remove('is-scrolled');
+  };
+  window.addEventListener('scroll', onScroll, { passive:true });
+  onScroll();
+
+  var toggle = document.querySelector('.nav-toggle');
+  var menu = document.getElementById('mobile-menu');
+  toggle.addEventListener('click', function(){
+    var open = menu.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.body.classList.toggle('no-scroll', open);
+  });
+  menu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      menu.classList.remove('is-open');
+      toggle.setAttribute('aria-expanded', 'false');
+      document.body.classList.remove('no-scroll');
+    });
+  });
+
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var revealEls = document.querySelectorAll('.reveal');
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    revealEls.forEach(function(el, i){
+      el.classList.add('is-pre');
+      el.style.transitionDelay = (i % 3 * 0.1) + 's';
+    });
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) {
+          entry.target.classList.remove('is-pre');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold:0.15, rootMargin:'0px 0px -40px 0px' });
+    revealEls.forEach(function(el){ io.observe(el); });
+  }
+
+  var yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
